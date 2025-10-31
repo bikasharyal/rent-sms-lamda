@@ -53,12 +53,12 @@ export const handler = async (event) => {
       // 3️⃣ Send SMS via SNS
       try {
         // 1️⃣ Send SMS via SNS
-        // await sns.send(
-        //   new PublishCommand({
-        //     Message: message,
-        //     PhoneNumber: tenant.phoneNumber,
-        //   })
-        // );
+        await sns.send(
+          new PublishCommand({
+            Message: message,
+            PhoneNumber: tenant.phoneNumber,
+          })
+        );
 
         // 2️⃣ Log success to DynamoDB
         await dynamo.send(
